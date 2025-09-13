@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق المهام الدراسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- الإعدادات العامة --- */
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: #1c1b1a;
+            color: #f0f0f0;
+        }
+
+        header {
+            background-color: #2e2d2b;
+            padding: 20px;
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            color: #f4d03f;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* --- نموذج إضافة مهمة --- */
+        .task-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .task-input select, .task-input input {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+        }
+
+        .task-input button {
+            padding: 10px 20px;
+            background-color: #f4d03f;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .task-input button:hover {
+            background-color: #d4ac0d;
+        }
+
+        /* --- قائمة المهام --- */
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .task-item {
+            background-color: #2e2d2b;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .task-item.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .task-item button {
+            background-color: #c0392b;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .task-item button:hover {
+            background-color: #e74c3c;
+        }
+
+        .task-item .complete-btn {
+            background-color: #27ae60;
+            margin-left: 10px;
+        }
+
+        .task-item .complete-btn:hover {
+            background-color: #2ecc71;
+        }
+
+        /* --- أصغر الشاشات --- */
+        @media(max-width: 600px){
+            .task-input {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>📝 مهام الدراسة</header>
+    <main>
+        <div class="task-input">
+            <select id="subject">
+                <option value="تشريح">تشريح</option>
+                <option value="فسيولوجي">فسيولوجي</option>
+                <option value="انسجة">انسجة</option>
+                <option value="جينة">جينة</option>
+                <option value="كيمياء">كيمياء</option>
+                <option value="تشريح اولى">تشريح اولى</option>
+                <option value="كيمياء اولى">كيمياء اولى</option>
+                <option value="جرائم">جرائم</option>
+                <option value="اخلاقيات طبية">اخلاقيات طبية</option>
+            </select>
+            <input type="text" id="task-input" placeholder="اكتب المهمة هنا...">
+            <button onclick="addTask()">اضافة</button>
+        </div>
+
+        <ul class="task-list" id="task-list"></ul>
+    </main>
+
+    <script>
+        // --- تعريف المتغيرات ---
+        const taskList = document.getElementById('task-list');
+
+        function addTask() {
+            const taskInput = document.getElementById('task-input');
+            const subjectSelect = document.getElementById('subject');
+
+            if(taskInput.value.trim() === '') return alert('من فضلك اكتب مهمة!');
+
+            const li = document.createElement('li');
+            li.className = 'task-item';
+            li.innerHTML = `
+                <span>${subjectSelect.value} - ${taskInput.value}</span>
+                <div>
+                    <button class="complete-btn" onclick="completeTask(this)">✅</button>
+                    <button onclick="deleteTask(this)">🗑️</button>
+                </div>
+            `;
+            taskList.appendChild(li);
+            taskInput.value = '';
+        }
+
+        function deleteTask(btn) {
+            btn.parentElement.parentElement.remove();
+        }
+
+        function completeTask(btn) {
+            btn.parentElement.parentElement.classList.toggle('completed');
+        }
+    </script>
+</body>
+</html>
